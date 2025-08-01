@@ -13,6 +13,8 @@ recipes=(
   "arm64-musl"
   "riscv64"
   "loong64"
+  "loong64-gnu"
+  "loong64-musl"
   "riscv64-pointer-compression"
   "x64-glibc-217"           # CentOS 7 + GCC 15/Python built from source
   "x64-pointer-compression" # CentOS 7 + GCC 15/Python built from source
