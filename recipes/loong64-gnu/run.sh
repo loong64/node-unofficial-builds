@@ -24,6 +24,7 @@ export CXX_host="ccache g++-13"
 export ZIG_GLOBAL_CACHE_DIR="$HOME/.ccache/zig"
 export CC="ccache zig cc -target loongarch64-linux-gnu"
 export CXX="ccache zig c++ -target loongarch64-linux-gnu"
+export CPPFLAGS="-g0"
 export CXXFLAGS="-DHWY_BROKEN_EMU128=0"
 
 make -j$(getconf _NPROCESSORS_ONLN) binary V= \

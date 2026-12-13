@@ -17,7 +17,7 @@ decode() {
   commit=
   release_urlbase=
 
-  if [[ "$fullversion" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)+(:?-(nightly|rc|test)(\.([0-9])+|([0-9]{8})(.+)))?$ ]]; then
+  if [[ "$fullversion" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-(nightly|rc|test)(\.([0-9])+|([0-9]{8})(.+))|-alpha(\.[0-9]+){3})?$ ]]; then
     version="${BASH_REMATCH[1]}"
     disttype="${BASH_REMATCH[3]}"
     if [[ "$disttype" = "" ]]; then
@@ -82,6 +82,18 @@ if [ ! -z ${TEST+x} ]; then
   assert_eq "https://nodejs.org/download/release/" "$release_urlbase"
   assert_eq "https://nodejs.org/download/release/v11.12.0" "$source_urlbase"
   assert_eq "https://nodejs.org/download/release/v11.12.0/node-v11.12.0.tar.xz" "$source_url"
+
+  decode "v27.0.0-alpha.0.3.0"
+  assert_eq "27.0.0" "$version"
+  assert_eq "27" "$major"
+  assert_eq "0" "$minor"
+  assert_eq "0" "$patch"
+  assert_eq "release" "$disttype"
+  assert_eq "release" "$disttype_promote"
+  assert_eq "" "$customtag"
+  assert_eq "" "$datestring"
+  assert_eq "" "$commit"
+  assert_eq "https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0.tar.xz" "$source_url"
 
   decode "v10.9.0-nightly20171102d4471e06e8"
   assert_eq "10.9.0" "$version"
