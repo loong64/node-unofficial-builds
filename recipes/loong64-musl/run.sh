@@ -29,7 +29,6 @@ fi
 export CCACHE_BASEDIR="$PWD"
 export CC_host="ccache gcc-13"
 export CXX_host="ccache g++-13"
-export ZIG_GLOBAL_CACHE_DIR="$HOME/.ccache/zig"
 export CC="ccache zig cc -target loongarch64-linux-musl -dynamic"
 export CXX="ccache zig c++ -target loongarch64-linux-musl -dynamic"
 export CPPFLAGS="-g0"
