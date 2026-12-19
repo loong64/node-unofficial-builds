@@ -18,6 +18,9 @@ cd /home/node
 tar -xf node.tar.xz
 cd "node-${fullversion}"
 
+# Zig needs an explicit input language to use its C headers when probing stdin.
+sed -i "/^def get_openssl_macros(/,/^def /s/args = \['-E', '-dM',/args = ['-x', 'c', '-E', '-dM',/" configure.py
+
 # Disable Brotli's unsupported model attribute on LoongArch.
 if grep -Fxq '#if BROTLI_GNUC_HAS_ATTRIBUTE(model, 3, 0, 3)' deps/brotli/c/common/platform.h; then
   curl -fsSL https://github.com/google/brotli/commit/e230f474b87134e8c6c85b630084c612057f253e.patch | git apply --directory=deps/brotli
